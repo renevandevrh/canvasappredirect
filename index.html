@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Openen in Canvas...</title>
+  <script>
+    const canvasDomein = "nipv.instructure.com";
+    const params = new URLSearchParams(window.location.search);
+    const pad = params.get("pad") || "";
+
+    // Voorkom open redirects: sta alleen paden toe die met / beginnen
+    const veiligPad = pad.startsWith("/") ? pad : "";
+    const appUrl = `canvas-courses://${canvasDomein}${veiligPad}`;
+    const webUrl = `https://${canvasDomein}${veiligPad}`;
+
+    window.location.href = appUrl;
+
+    // Fallback naar mobiele/desktop browser als de app niet opent
+    setTimeout(() => {
+      window.location.href = webUrl;
+    }, 1500);
+  </script>
+</head>
+<body style="font-family: sans-serif; padding: 2rem; text-align: center;">
+  <p>Bezig met openen in de Canvas-app...</p>
+  <p><a id="fallback" href="#">Klik hier als er niets gebeurt</a></p>
+  <script>
+    document.getElementById("fallback").href = `https://${canvasDomein}${veiligPad}`;
+  </script>
+</body>
+</html>
